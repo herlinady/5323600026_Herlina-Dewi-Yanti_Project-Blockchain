@@ -1,0 +1,361 @@
+/* ====== Umum ====== */
+body {
+  font-family: sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f5f5f5;
+}
+
+/* ====== Navbar ====== */
+.navbar {
+  display: flex;
+  background: #333;
+}
+
+.navbar button {
+  flex: 1;
+  padding: 15px;
+  color: white;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.navbar button.active {
+  background: #555;
+}
+
+/* ====== Halaman / Tab ====== */
+.page {
+  display: none;
+  padding: 20px;
+}
+
+.page.active {
+  display: block;
+  background: #fff;
+  border-radius: 8px;
+  margin: 15px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* ====== Elemen Form ====== */
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+textarea,
+input,
+.output {
+  width: 100%;
+  padding: 5px;
+  margin-top: 5px;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.output {
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  min-height: 1.5em;
+  word-break: break-all;
+  background: #fafafa;
+}
+
+/* Tombol umum */
+button.mine,
+#btn-add-block {
+  margin-top: 10px;
+  padding: 6px 12px;
+  background: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+button.mine:hover,
+#btn-add-block:hover {
+  background: #45a049;
+}
+
+/* ====== Blockchain (blok berjajar) ====== */
+.blockchain-container {
+  white-space: nowrap; /* supaya horizontal */
+  overflow-x: auto; /* scroll horizontal */
+  padding-bottom: 10px;
+}
+
+.blockchain-block {
+  display: inline-block; /* horizontal */
+  vertical-align: top;
+  min-width: 250px;
+  max-width: 250px;
+  padding: 15px;
+  margin-right: 10px;
+  border-radius: 5px;
+  background-color: #d4edda; /* hijau terang */
+  box-sizing: border-box;
+}
+
+.blockchain-block input,
+.blockchain-block textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 5px;
+}
+
+.blockchain-block .hash-output {
+  border: 1px solid #ccc;
+  padding: 5px;
+  border-radius: 3px;
+  word-break: break-all;
+  background: #fafafa;
+}
+
+.wallets {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.wallet {
+  border: 1px solid #ccc;
+  padding: 10px;
+  flex: 1;
+  border-radius: 8px;
+  background-color: #fdeeb5; /* oranye terang */
+}
+.chain-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+.chain-block {
+  border: 1px solid #b2dfbb;
+  padding: 5px;
+  border-radius: 5px;
+  width: 200px;
+  background: #d4edda;
+  font-size: 0.8em;
+}
+.chain-block.invalid {
+  background: pink;
+}
+
+/* Tombol "Mine semua transaksi" → biru muda */
+button.mine,
+#btn-mine-all {
+  background-color: #7bb37d; /* biru muda lembut */
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+button.mine:hover,
+#btn-mine-all:hover {
+  background-color: #1fa526;
+}
+
+/* Tombol "Verify" → pink cerah */
+button.verify,
+#btn-verify-consensus {
+  background-color: #f594c4; /* pink cerah */
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+button.verify:hover,
+#btn-verify-consensus:hover {
+  background-color: #f82f80;
+}
+
+/* Tombol "Consensus" → biru muda */
+button.consensus,
+#btn-consensus {
+  background-color: #81d0f8; /* biru muda lembut */
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+button.consensus:hover,
+#btn-consensus:hover {
+  background-color: #27b3f9;
+}
+
+/* ====== Styling untuk halaman Home ====== */
+.petunjuk-penggunaan {
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #2196F3; /* DIUBAH: hijau -> biru */
+}
+
+.petunjuk-penggunaan h3 {
+  color: #333;
+  margin-top: 0;
+}
+
+.petunjuk-penggunaan ul, .petunjuk-penggunaan ol {
+  padding-left: 20px;
+}
+
+.petunjuk-penggunaan li {
+  margin-bottom: 8px;
+}
+
+/* ====== Styling untuk halaman About Me ====== */
+.profile-container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.profile-header {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 30px;
+  align-items: flex-start;
+}
+
+.profile-photo img {
+  width: 200px;
+  height: 200px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 3px solid #2196F3; /* DIUBAH: hijau -> biru */
+}
+
+.profile-info h3 {
+  margin-top: 0;
+  color: #333;
+}
+
+.profile-info p {
+  line-height: 1.6;
+  color: #555;
+}
+
+.profile-details .section {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eee;
+}
+
+.profile-details .section h4 {
+  color: #2196F3; /* DIUBAH: hijau -> biru */
+  margin-bottom: 15px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #2196F3; /* DIUBAH: hijau -> biru */
+}
+
+.profile-details .section ol {
+  padding-left: 20px;
+}
+
+.profile-details .section li {
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.map-container {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.contact-form {
+  max-width: 600px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.contact-form button {
+  background-color: #2196F3; /* TETAP HIJAU */
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.contact-form button:hover {
+  background-color: #2196F3; /* TETAP HIJAU */
+}
+
+/* ====== Styling untuk bagian Kontak ====== */
+.contact-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.contact-item {
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border-left: 4px solid #2196F3; /* TETAP HIJAU */
+}
+
+.contact-item h5 {
+  margin-top: 0;
+  color: #2196F3; /* TETAP HIJAU */
+  border-bottom: 2px solid #e9ecef;
+  padding-bottom: 8px;
+}
+
+.contact-item p {
+  margin: 8px 0;
+  line-height: 1.5;
+}
+
+.map-container {
+  margin-top: 20px;
+}
+
+.map-container h5 {
+  color: #2196F3; /* TETAP HIJAU */
+  margin-bottom: 15px;
+}
+
+.small-map {
+  margin-top: 10px;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
